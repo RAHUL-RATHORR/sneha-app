@@ -549,12 +549,11 @@ const styles = StyleSheet.create({
     marginBottom: 7,
   },
   engBookLabel: {
-    fontSize: 10,
-    fontWeight: '700',
+    fontSize: 12,
+    fontWeight: '800',
     color: '#0F172A',
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
     marginBottom: 1,
+    textAlign: 'center',
   },
   engTitle: {
     fontSize: 12,
