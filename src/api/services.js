@@ -92,7 +92,7 @@ export const submitInquiry = async (data) => {
 
 export const getAchievementsData = async () => {
   try {
-    const response = await apiClient.get('/achievements');
+    const response = await apiClient.get('/achievement-data');
     return response.data?.data || response.data;
   } catch (error) {
     const fallbackData = require('../constants/clientAchievementsData.json');
