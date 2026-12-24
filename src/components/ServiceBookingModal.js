@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Modal,
   View,
@@ -61,6 +61,15 @@ export default function ServiceBookingModal({ visible, serviceTitle, onClose, on
   const [requirements, setRequirements] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [dropdownConfig, setDropdownConfig] = useState(null);
+  const ddListRef = useRef(null);
+
+  useEffect(() => {
+    if (dropdownConfig) {
+      setTimeout(() => {
+        ddListRef.current?.flashScrollIndicators?.();
+      }, 100);
+    }
+  }, [dropdownConfig]);
 
   const resetForm = () => {
     setCompanyName('');
@@ -269,9 +278,13 @@ export default function ServiceBookingModal({ visible, serviceTitle, onClose, on
           <View style={styles.ddCard}>
             <Text style={styles.ddTitle}>{dropdownConfig?.title}</Text>
             <FlatList
+              ref={ddListRef}
               data={dropdownConfig?.options || []}
               keyExtractor={(item) => item}
               style={{ maxHeight: 320 }}
+              showsVerticalScrollIndicator={true}
+              persistentScrollbar={true}
+              indicatorStyle="black"
               renderItem={({ item }) => {
                 const active = dropdownConfig?.selected === item;
                 return (
