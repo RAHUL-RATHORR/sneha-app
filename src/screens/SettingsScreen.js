@@ -86,7 +86,7 @@ export default function SettingsScreen() {
             <Text style={styles.profileName}>{fullName}</Text>
             <Text style={styles.profileEmail} numberOfLines={1}>{email}</Text>
             {isLoggedIn && (
-              <Text style={{ fontSize: 12, color: '#64748B', marginTop: 3, fontWeight: '600' }}>
+              <Text style={{ fontSize: 12, color: COLORS.primary, marginTop: 3, fontWeight: '600' }}>
                 Since account joined{' '}
                 {new Date(user?.created_at || user?.createdAt || Date.now()).toLocaleDateString('en-US', {
                   month: 'short',
@@ -108,6 +108,124 @@ export default function SettingsScreen() {
         </View>
 
         <View style={styles.section}>
+          <Text style={styles.sectionTitle}>{t('account')}</Text>
+
+          {/* 1. Personal Information */}
+          <TouchableOpacity
+            style={styles.rowButton}
+            activeOpacity={0.7}
+            onPress={() => {
+              if (isLoggedIn) {
+                navigation.navigate('EditProfile');
+              } else {
+                navigation.navigate('Login');
+              }
+            }}
+          >
+            <View style={[styles.rowIconWrap, { backgroundColor: '#10B981' }]}>
+              <Ionicons name="person" size={20} color={COLORS.white} />
+            </View>
+            <Text style={styles.rowLabel}>{t('editProfile')}</Text>
+            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
+          </TouchableOpacity>
+          <View style={styles.divider} />
+
+          {/* 2. My Bookings */}
+          <TouchableOpacity
+            style={styles.rowButton}
+            activeOpacity={0.7}
+            onPress={() => navigation.navigate('Bookings')}
+          >
+            <View style={[styles.rowIconWrap, { backgroundColor: '#0E9F9F' }]}>
+              <Ionicons name="calendar-outline" size={20} color={COLORS.white} />
+            </View>
+            <Text style={styles.rowLabel}>My Bookings</Text>
+            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
+          </TouchableOpacity>
+          <View style={styles.divider} />
+
+          {/* 3. Achievements */}
+          <TouchableOpacity
+            style={styles.rowButton}
+            activeOpacity={0.7}
+            onPress={() => navigation.navigate('Achievements')}
+          >
+            <View style={[styles.rowIconWrap, { backgroundColor: '#EC4899' }]}>
+              <Ionicons name="trophy" size={20} color={COLORS.white} />
+            </View>
+            <Text style={styles.rowLabel}>{t('achievements')}</Text>
+            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
+          </TouchableOpacity>
+          <View style={styles.divider} />
+
+          {/* 4. About Us */}
+          <TouchableOpacity
+            style={styles.rowButton}
+            activeOpacity={0.7}
+            onPress={() => navigation.navigate('AboutUs')}
+          >
+            <View style={[styles.rowIconWrap, { backgroundColor: '#3B82F6' }]}>
+              <Ionicons name="information-circle" size={20} color={COLORS.white} />
+            </View>
+            <Text style={styles.rowLabel}>{t('aboutUs')}</Text>
+            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
+          </TouchableOpacity>
+          <View style={styles.divider} />
+
+          {/* 4. Change Password */}
+          <TouchableOpacity
+            style={styles.rowButton}
+            activeOpacity={0.7}
+            onPress={() => {
+              if (isLoggedIn) {
+                navigation.navigate('ChangePassword');
+              } else {
+                navigation.navigate('Login');
+              }
+            }}
+          >
+            <View style={[styles.rowIconWrap, { backgroundColor: '#8B5CF6' }]}>
+              <Ionicons name="lock-closed" size={20} color={COLORS.white} />
+            </View>
+            <Text style={styles.rowLabel}>{t('changePassword')}</Text>
+            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
+          </TouchableOpacity>
+          <View style={styles.divider} />
+
+          {/* 5. App Language */}
+          <TouchableOpacity
+            style={styles.rowButton}
+            activeOpacity={0.7}
+            onPress={() => navigation.navigate('Language')}
+          >
+            <View style={[styles.rowIconWrap, { backgroundColor: '#3B82F6' }]}>
+              <Ionicons name="language" size={20} color={COLORS.white} />
+            </View>
+            <Text style={styles.rowLabel}>{t('appLanguage')}</Text>
+            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
+          </TouchableOpacity>
+          <View style={styles.divider} />
+
+          {/* 6. Delete Account */}
+          {isLoggedIn && (
+            <>
+              <View style={styles.divider} />
+              <TouchableOpacity
+                style={styles.rowButton}
+                activeOpacity={0.7}
+                onPress={handleDeleteAccount}
+              >
+                <View style={[styles.rowIconWrap, { backgroundColor: '#EF4444' }]}>
+                  <Ionicons name="trash-outline" size={20} color={COLORS.white} />
+                </View>
+                <Text style={[styles.rowLabel, { color: '#EF4444' }]}>Delete Account</Text>
+                <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
+              </TouchableOpacity>
+            </>
+          )}
+        </View>
+
+        <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t('supportFeedback')}</Text>
           
           <TouchableOpacity
@@ -124,35 +242,6 @@ export default function SettingsScreen() {
 
           <View style={styles.divider} />
 
-          <TouchableOpacity
-            style={styles.rowButton}
-            activeOpacity={0.7}
-            onPress={() => navigation.navigate('AboutUs')}
-          >
-            <View style={[styles.rowIconWrap, { backgroundColor: '#3B82F6' }]}>
-              <Ionicons name="information-circle" size={20} color={COLORS.white} />
-            </View>
-            <Text style={styles.rowLabel}>{t('aboutUs')}</Text>
-            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
-          </TouchableOpacity>
-
-          <View style={styles.divider} />
-
-
-
-          <TouchableOpacity
-            style={styles.rowButton}
-            activeOpacity={0.7}
-            onPress={() => navigation.navigate('Achievements')}
-          >
-            <View style={[styles.rowIconWrap, { backgroundColor: '#EC4899' }]}>
-              <Ionicons name="trophy" size={20} color={COLORS.white} />
-            </View>
-            <Text style={styles.rowLabel}>{t('achievements')}</Text>
-            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
-          </TouchableOpacity>
-
-          <View style={styles.divider} />
 
           <TouchableOpacity
             style={styles.rowButton}
@@ -194,90 +283,6 @@ export default function SettingsScreen() {
             </View>
           )}
         </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('account')}</Text>
-
-          <TouchableOpacity
-            style={styles.rowButton}
-            activeOpacity={0.7}
-            onPress={() => navigation.navigate('Bookings')}
-          >
-            <View style={[styles.rowIconWrap, { backgroundColor: '#0E9F9F' }]}>
-              <Ionicons name="calendar-outline" size={20} color={COLORS.white} />
-            </View>
-            <Text style={styles.rowLabel}>My Bookings</Text>
-            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
-          </TouchableOpacity>
-          
-          <TouchableOpacity
-            style={styles.rowButton}
-            activeOpacity={0.7}
-            onPress={() => navigation.navigate('Language')}
-          >
-            <View style={[styles.rowIconWrap, { backgroundColor: '#3B82F6' }]}>
-              <Ionicons name="language" size={20} color={COLORS.white} />
-            </View>
-            <Text style={styles.rowLabel}>{t('appLanguage')}</Text>
-            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
-          </TouchableOpacity>
-          
-          <TouchableOpacity
-            style={styles.rowButton}
-            activeOpacity={0.7}
-            onPress={() => {
-              if (isLoggedIn) {
-                navigation.navigate('EditProfile');
-              } else {
-                navigation.navigate('Login');
-              }
-            }}
-          >
-            <View style={[styles.rowIconWrap, { backgroundColor: '#10B981' }]}>
-              <Ionicons name="person" size={20} color={COLORS.white} />
-            </View>
-            <Text style={styles.rowLabel}>{t('editProfile')}</Text>
-            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
-          </TouchableOpacity>
-
-          <View style={styles.divider} />
-
-          <TouchableOpacity
-            style={styles.rowButton}
-            activeOpacity={0.7}
-            onPress={() => {
-              if (isLoggedIn) {
-                navigation.navigate('ChangePassword');
-              } else {
-                navigation.navigate('Login');
-              }
-            }}
-          >
-            <View style={[styles.rowIconWrap, { backgroundColor: '#8B5CF6' }]}>
-              <Ionicons name="lock-closed" size={20} color={COLORS.white} />
-            </View>
-            <Text style={styles.rowLabel}>{t('changePassword')}</Text>
-            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
-          </TouchableOpacity>
-
-          {isLoggedIn && (
-            <>
-              <View style={styles.divider} />
-              <TouchableOpacity
-                style={styles.rowButton}
-                activeOpacity={0.7}
-                onPress={handleDeleteAccount}
-              >
-                <View style={[styles.rowIconWrap, { backgroundColor: '#EF4444' }]}>
-                  <Ionicons name="trash-outline" size={20} color={COLORS.white} />
-                </View>
-                <Text style={[styles.rowLabel, { color: '#EF4444' }]}>Delete Account</Text>
-                <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
-              </TouchableOpacity>
-            </>
-          )}
-        </View>
-
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t('followUs')}</Text>

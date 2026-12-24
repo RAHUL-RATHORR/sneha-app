@@ -28,7 +28,7 @@ const TRANSLATIONS = {
     searchByColor: 'Search by Colour',
     searchByColorSub: 'Select Our Creations From A Exquisite Collection Of Hues',
     account: 'Account',
-    editProfile: 'Edit Profile',
+    editProfile: 'Personal Information',
     changePassword: 'Change Password',
     policiesLegal: 'Policies & Legal',
     privacyPolicy: 'Privacy Policy',

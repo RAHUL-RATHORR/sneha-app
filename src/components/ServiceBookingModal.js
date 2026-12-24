@@ -14,6 +14,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COLORS, SHADOWS } from '../constants/theme';
+import { submitInquiry } from '../api/services';
 
 export const BOOKINGS_STORAGE_KEY = '@service_bookings';
 
@@ -95,6 +96,29 @@ export default function ServiceBookingModal({ visible, serviceTitle, onClose, on
 
     setSubmitting(true);
     try {
+      const contactTypeId =
+        contactType === 'Printer' ? '1' : contactType === 'Dealer' ? '2' : '3';
+
+      try {
+        await submitInquiry({
+          contact_name: companyName.trim(),
+          contact_person: personName.trim(),
+          contact_email: email.trim(),
+          contact_mobile: mobile.trim(),
+          contact_whatsapp: whatsapp.trim(),
+          contact_type: contactTypeId,
+          contact_city: city.trim(),
+          contact_state: stateName.trim(),
+          contact_country: country.trim(),
+          contact_message: `[${serviceTitle} | ${manufacturer}] ${requirements.trim()}`,
+          contact_form_type: 1,
+          service_type: serviceTitle,
+          manufacturer,
+        });
+      } catch (apiErr) {
+        console.log('[ServiceBooking API info]:', apiErr?.response?.data || apiErr?.message || apiErr);
+      }
+
       const existingRaw = await AsyncStorage.getItem(BOOKINGS_STORAGE_KEY);
       const existing = existingRaw ? JSON.parse(existingRaw) : [];
       const newBooking = {

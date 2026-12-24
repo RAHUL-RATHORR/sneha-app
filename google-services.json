@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "584630160996",
+    "project_id": "sneha-push-1",
+    "storage_bucket": "sneha-push-1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:584630160996:android:ee45a7f64ea1a1b762d971",
+        "android_client_info": {
+          "package_name": "com.snehagraphics.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9Z8mZQlyDiuUrC-Zj5rNnbhyste053LE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
