@@ -289,7 +289,7 @@ export default function SettingsScreen() {
           <View style={styles.socialRow}>
             {[
               { name: 'Facebook', icon: 'logo-facebook', color: '#1877F2', url: 'https://www.facebook.com/snehagraphicsandsolutions' },
-              { name: 'Instagram', icon: 'logo-instagram', color: '#E4405F', url: 'https://www.instagram.com/snehagraphicsandsoultions/' },
+              { name: 'Instagram', icon: 'logo-instagram', color: '#E4405F', url: 'https://www.instagram.com/snehagraphicsandsolutions/' },
               { name: 'YouTube', icon: 'logo-youtube', color: '#FF0000', url: 'https://www.youtube.com/@snehagraphicsandsolutions692' },
               { name: 'Telegram', icon: 'paper-plane', color: '#0A66C2', url: 'https://t.me/+919214527136' },
               { name: 'WhatsApp Channel', icon: 'logo-whatsapp', color: '#25D366', url: 'https://whatsapp.com/channel/0029Vb0n9vYG3R3ajjpiXp24' },

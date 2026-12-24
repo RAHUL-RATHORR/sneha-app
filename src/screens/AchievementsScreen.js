@@ -90,9 +90,6 @@ export default function AchievementsScreen() {
                   <Ionicons name="expand-outline" size={14} color="#FFFFFF" />
                 </View>
               </View>
-              <View style={styles.cardFooter}>
-                <Text style={styles.name} numberOfLines={2}>{item.name}</Text>
-              </View>
             </TouchableOpacity>
           )}
           ListEmptyComponent={
@@ -140,7 +137,6 @@ export default function AchievementsScreen() {
                         resizeMode="contain"
                       />
                     </ScrollView>
-                    {item.name ? <Text style={styles.modalCaption}>{item.name}</Text> : null}
                   </View>
                 )}
               />
@@ -228,7 +224,7 @@ const styles = StyleSheet.create({
   },
   imageWrap: {
     width: '100%',
-    height: 150,
+    height: 210,
     backgroundColor: '#E2E8F0',
   },
   image: {

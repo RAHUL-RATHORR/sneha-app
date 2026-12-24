@@ -257,10 +257,6 @@ export default function HomeScreen({ navigation }) {
                 style={styles.eventHighlightImg}
                 resizeMode="cover"
               />
-              <View style={styles.eventHighlightBadge}>
-                <Ionicons name="calendar" size={12} color={COLORS.white} />
-                <Text style={styles.eventHighlightBadgeText}>{t('upcomingEvent')}</Text>
-              </View>
             </View>
           ) : null}
 
@@ -481,7 +477,7 @@ export default function HomeScreen({ navigation }) {
           <View style={styles.homeSocialRow}>
             {[
               { icon: 'logo-facebook', color: '#1877F2', url: 'https://www.facebook.com/snehagraphicsandsolutions' },
-              { icon: 'logo-instagram', color: '#E4405F', url: 'https://www.instagram.com/snehagraphicsandsoultions/' },
+              { icon: 'logo-instagram', color: '#E4405F', url: 'https://www.instagram.com/snehagraphicsandsolutions/' },
               { icon: 'logo-youtube', color: '#FF0000', url: 'https://www.youtube.com/@snehagraphicsandsolutions692' },
               { icon: 'paper-plane', color: '#0A66C2', url: 'https://t.me/+919214527136' },
               { icon: 'logo-whatsapp', color: '#25D366', url: 'https://whatsapp.com/channel/0029Vb0n9vYG3R3ajjpiXp24' },
