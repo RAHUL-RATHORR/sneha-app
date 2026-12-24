@@ -82,15 +82,23 @@ export default function SettingsScreen() {
         
         {/* Profile Card Header */}
         <View style={styles.profileSection}>
-          <CachedImage source={{ uri: avatarUrl }} style={styles.profileImage} />
           <View style={styles.profileInfo}>
             <Text style={styles.profileName}>{fullName}</Text>
             <Text style={styles.profileEmail} numberOfLines={1}>{email}</Text>
+            {isLoggedIn && (
+              <Text style={{ fontSize: 12, color: '#64748B', marginTop: 3, fontWeight: '600' }}>
+                Since account joined{' '}
+                {new Date(user?.created_at || user?.createdAt || Date.now()).toLocaleDateString('en-US', {
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </Text>
+            )}
           </View>
 
           {isLoggedIn ? (
             <TouchableOpacity style={styles.editBtn} onPress={() => navigation.navigate('EditProfile')}>
-              <Ionicons name="pencil" size={16} color={COLORS.white} />
+              <Ionicons name="chevron-forward" size={18} color={COLORS.white} />
             </TouchableOpacity>
           ) : (
             <TouchableOpacity style={styles.signInBtn} onPress={() => navigation.navigate('Login')}>
@@ -189,6 +197,18 @@ export default function SettingsScreen() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t('account')}</Text>
+
+          <TouchableOpacity
+            style={styles.rowButton}
+            activeOpacity={0.7}
+            onPress={() => navigation.navigate('Bookings')}
+          >
+            <View style={[styles.rowIconWrap, { backgroundColor: '#0E9F9F' }]}>
+              <Ionicons name="calendar-outline" size={20} color={COLORS.white} />
+            </View>
+            <Text style={styles.rowLabel}>My Bookings</Text>
+            <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
+          </TouchableOpacity>
           
           <TouchableOpacity
             style={styles.rowButton}
@@ -276,7 +296,7 @@ export default function SettingsScreen() {
                 activeOpacity={0.75}
               >
                 <View style={styles.socialBtn}>
-                  <Ionicons name={item.icon} size={34} color={item.color} />
+                  <Ionicons name={item.icon} size={46} color={item.color} />
                 </View>
                 <Text style={styles.socialLabel}>{item.name}</Text>
               </TouchableOpacity>
@@ -441,13 +461,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   socialBtn: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#F3F4F6',
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
-    ...SHADOWS.light,
   },
   socialLabel: {
     marginTop: 6,

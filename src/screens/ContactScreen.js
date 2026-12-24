@@ -58,15 +58,22 @@ export default function ContactScreen({ navigation }) {
           <View style={styles.infoContainer}>
             {contactInfo.map((info, index) => (
               <View key={info.label}>
-                <View style={styles.infoRow}>
+                <TouchableOpacity
+                  style={styles.infoRow}
+                  activeOpacity={info.icon === 'mail' || info.icon === 'call' ? 0.7 : 1}
+                  onPress={() => {
+                    if (info.icon === 'mail') handleEmail();
+                    else if (info.icon === 'call') handleCall(info.value.replace(/[^+\d]/g, ''));
+                  }}
+                >
                   <View style={styles.infoIconWrap}>
                     <Ionicons name={info.icon} size={20} color={COLORS.secondary} />
                   </View>
                   <View style={styles.infoTextWrap}>
                     <Text style={styles.infoLabel}>{info.label}</Text>
-                    <Text style={styles.infoValue}>{info.value}</Text>
+                    <Text style={[styles.infoValue, (info.icon === 'mail' || info.icon === 'call') && { color: COLORS.primary, textDecorationLine: 'underline' }]}>{info.value}</Text>
                   </View>
-                </View>
+                </TouchableOpacity>
                 {index !== contactInfo.length - 1 && <View style={styles.divider} />}
               </View>
             ))}

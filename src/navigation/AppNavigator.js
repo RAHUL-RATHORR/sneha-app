@@ -34,6 +34,7 @@ import PrivacyPolicyScreen from '../screens/PrivacyPolicyScreen';
 import TermsConditionScreen from '../screens/TermsConditionScreen';
 import FeedbackScreen from '../screens/FeedbackScreen';
 import LanguageScreen from '../screens/LanguageScreen';
+import BookingsScreen from '../screens/BookingsScreen';
 import { useLanguage } from '../context/LanguageContext';
 
 const Stack = createNativeStackNavigator();
@@ -123,6 +124,7 @@ export default function AppNavigator() {
         <Stack.Screen name="TermsCondition" component={TermsConditionScreen} options={{ title: 'Terms and Conditions', headerStyle: { backgroundColor: COLORS.secondary }, headerTintColor: COLORS.white }} />
         <Stack.Screen name="Feedback" component={FeedbackScreen} options={{ headerShown: false, animation: 'slide_from_bottom' }} />
         <Stack.Screen name="Language" component={LanguageScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Bookings" component={BookingsScreen} options={{ headerShown: false }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

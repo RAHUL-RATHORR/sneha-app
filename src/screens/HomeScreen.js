@@ -14,6 +14,7 @@ import MachineCard from '../components/MachineCard';
 import BrandCard from '../components/BrandCard';
 import TestimonialCard from '../components/TestimonialCard';
 import EventCard from '../components/EventCard';
+import ServiceBookingModal from '../components/ServiceBookingModal';
 import MapInstallations from '../components/MapInstallations';
 import clientHomeData from '../constants/clientHomeData.json';
 
@@ -53,6 +54,7 @@ const sh = StyleSheet.create({
 export default function HomeScreen({ navigation }) {
   const { t } = useLanguage();
   const [refreshing, setRefreshing] = useState(false);
+  const [bookingModalTitle, setBookingModalTitle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [homeData, setHomeData] = useState(null);
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -215,23 +217,26 @@ export default function HomeScreen({ navigation }) {
                   icon: 'build-outline',
                   title: t('engInstallTitle'),
                   desc: t('engInstallDesc'),
+                  modalTitle: 'Machine Installation',
                 },
                 {
                   icon: 'settings-outline',
                   title: t('engServiceTitle'),
                   desc: t('engServiceDesc'),
+                  modalTitle: 'Machine Service',
                 },
                 {
                   icon: 'shield-checkmark-outline',
                   title: t('engMaintTitle'),
                   desc: t('engMaintDesc'),
+                  modalTitle: 'Machine Maintenance',
                 },
               ].map((srv) => (
                 <TouchableOpacity
                   key={srv.title}
                   style={styles.engCard}
                   activeOpacity={0.85}
-                  onPress={() => navigation.navigate('Inquiry')}
+                  onPress={() => setBookingModalTitle(srv.modalTitle)}
                 >
                   <View style={styles.engIconBox}>
                     <Ionicons name={srv.icon} size={20} color={COLORS.primary} />
@@ -246,11 +251,7 @@ export default function HomeScreen({ navigation }) {
 
           {/* ── Admin Event Highlight Banner (Auto-hides if no events) ── */}
           {homeData?.events && homeData.events.length > 0 && homeData.events[0]?.image ? (
-            <TouchableOpacity
-              style={styles.eventHighlightWrap}
-              activeOpacity={0.9}
-              onPress={() => navigation.navigate('Events')}
-            >
+            <View style={styles.eventHighlightWrap}>
               <CachedImage
                 source={{ uri: homeData.events[0].image }}
                 style={styles.eventHighlightImg}
@@ -260,7 +261,7 @@ export default function HomeScreen({ navigation }) {
                 <Ionicons name="calendar" size={12} color={COLORS.white} />
                 <Text style={styles.eventHighlightBadgeText}>{t('upcomingEvent')}</Text>
               </View>
-            </TouchableOpacity>
+            </View>
           ) : null}
 
 
@@ -476,8 +477,34 @@ export default function HomeScreen({ navigation }) {
           </View>
 
           <View style={{ height: 40 }} />
+          {/* ── Social Media Links (Icons Only) ── */}
+          <View style={styles.homeSocialRow}>
+            {[
+              { icon: 'logo-facebook', color: '#1877F2', url: 'https://www.facebook.com/snehagraphicsandsolutions' },
+              { icon: 'logo-instagram', color: '#E4405F', url: 'https://www.instagram.com/snehagraphicsandsoultions/' },
+              { icon: 'logo-youtube', color: '#FF0000', url: 'https://www.youtube.com/@snehagraphicsandsolutions692' },
+              { icon: 'paper-plane', color: '#0A66C2', url: 'https://t.me/+919214527136' },
+              { icon: 'logo-whatsapp', color: '#25D366', url: 'https://whatsapp.com/channel/0029Vb0n9vYG3R3ajjpiXp24' },
+            ].map((item) => (
+              <TouchableOpacity
+                key={item.url}
+                style={styles.homeSocialBtn}
+                activeOpacity={0.75}
+                onPress={() => Linking.openURL(item.url)}
+              >
+                <Ionicons name={item.icon} size={24} color={item.color} />
+              </TouchableOpacity>
+            ))}
+          </View>
         </Animated.View>
       </ScrollView>
+
+      <ServiceBookingModal
+        visible={!!bookingModalTitle}
+        serviceTitle={bookingModalTitle || ''}
+        onClose={() => setBookingModalTitle(null)}
+        onSuccess={() => navigation.navigate('Bookings')}
+      />
     </Screen>
   );
 }
@@ -514,6 +541,25 @@ function EngineeringMarquee({ onPress, badgeText, text }) {
 }
 
 const styles = StyleSheet.create({
+  homeSocialRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 14,
+    paddingVertical: 18,
+    paddingBottom: 28,
+  },
+  homeSocialBtn: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: COLORS.white,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    ...SHADOWS.light,
+  },
   container: { flex: 1 },
   loaderContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   navbar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: COLORS.secondary, borderBottomWidth: 1, borderBottomColor: COLORS.border, zIndex: 10 },
