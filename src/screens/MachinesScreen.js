@@ -9,8 +9,10 @@ import MachineCard from '../components/MachineCard';
 import EmptyState from '../components/EmptyState';
 import Screen from '../components/Screen';
 import { getProducts } from '../api/services';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function MachinesScreen({ navigation, route }) {
+  const { t } = useLanguage();
   const initialType = route.params?.type || 'category';
   const initialSlug = route.params?.slug || 'used-sheetfed-presses';
 
@@ -112,7 +114,7 @@ export default function MachinesScreen({ navigation, route }) {
             onPress={() => navigation.navigate('Search')}
           >
             <View pointerEvents="none">
-              <SearchBar value="" onChangeText={() => {}} placeholder="Search machinery..." />
+              <SearchBar value="" onChangeText={() => {}} placeholder={t('searchMachinery')} />
             </View>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => setIsGrid(!isGrid)} style={styles.toggleBtn} activeOpacity={0.7}>
@@ -201,7 +203,7 @@ export default function MachinesScreen({ navigation, route }) {
             )}
             ListEmptyComponent={
               <EmptyState
-                message="No machines match your filters."
+                message={t('noMachines')}
                 actionLabel="Clear Filters"
                 onAction={clearAllFilters}
               />

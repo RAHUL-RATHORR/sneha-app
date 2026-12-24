@@ -18,7 +18,7 @@
       "package": "com.snehagraphics.app",
       "adaptiveIcon": {
         "backgroundColor": "#142B48",
-        "foregroundImage": "./assets/android-icon-foreground.png"
+        "foregroundImage": "./assets/icon.png"
       }
     },
     "web": {
@@ -35,7 +35,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#FFFFFF"
         }
-      ]
+      ],
+      "expo-image"
     ],
     "extra": {
       "eas": {

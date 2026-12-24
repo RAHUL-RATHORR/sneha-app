@@ -1,12 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
+import CachedImage from '../components/CachedImage';
 import {
   View, Text, StyleSheet, ScrollView, FlatList,
-  TouchableOpacity, RefreshControl, Animated, Image, Dimensions, ActivityIndicator
+  TouchableOpacity, RefreshControl, Animated, Dimensions, ActivityIndicator, Linking, Easing
 } from 'react-native';
 import Screen from '../components/Screen';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import { getHomeData, getEventsData } from '../api/services';
+import { useLanguage } from '../context/LanguageContext';
 import BannerCarousel from '../components/BannerCarousel';
 import MachineCard from '../components/MachineCard';
 import BrandCard from '../components/BrandCard';
@@ -20,6 +22,7 @@ const { width } = Dimensions.get('window');
 // ─── Sub-components ──────────────────────────────────────────────
 
 function SectionHeader({ title, subtitle, onSeeAll }) {
+  const { t } = useLanguage();
   return (
     <View style={sh.wrap}>
       <View style={{ flex: 1 }}>
@@ -28,7 +31,7 @@ function SectionHeader({ title, subtitle, onSeeAll }) {
       </View>
       {onSeeAll && (
         <TouchableOpacity onPress={onSeeAll} style={sh.seeAllBtn}>
-          <Text style={sh.all}>View All</Text>
+          <Text style={sh.all}>{t('viewAll')}</Text>
           <Ionicons name="chevron-forward" size={14} color={COLORS.primary} />
         </TouchableOpacity>
       )}
@@ -48,6 +51,7 @@ const sh = StyleSheet.create({
 // ─── Main Screen ──────────────────────────────────────────────────
 
 export default function HomeScreen({ navigation }) {
+  const { t } = useLanguage();
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [homeData, setHomeData] = useState(null);
@@ -164,18 +168,25 @@ export default function HomeScreen({ navigation }) {
       {/* ── Custom Navbar ── */}
       <View style={styles.navbar}>
         <View style={styles.navLeft}>
-          <Image 
+          <CachedImage 
             source={require('../../assets/sneha nav.png')} 
             style={styles.logo} 
             resizeMode="contain" 
           />
         </View>
         <View style={styles.navIcons}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Inquiry')}
+            style={styles.quoteBtn}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.quoteBtnText}>{t('requestQuote')}</Text>
+          </TouchableOpacity>
           <TouchableOpacity onPress={() => navigation.navigate('Search')} style={styles.navIconBtn}>
             <Ionicons name="search-outline" size={20} color={COLORS.white} />
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => navigation.navigate('Favorites')} style={styles.navIconBtn}>
-            <Ionicons name="bookmark-outline" size={20} color={COLORS.white} />
+          <TouchableOpacity onPress={() => Linking.openURL('tel:+919799968351')} style={styles.navIconBtn}>
+            <Ionicons name="call-outline" size={20} color={COLORS.white} />
           </TouchableOpacity>
         </View>
       </View>
@@ -192,12 +203,72 @@ export default function HomeScreen({ navigation }) {
             <BannerCarousel data={homeData?.banners || []} />
           </View>
 
+          {/* ── Engineering Services Section ── */}
+          <View style={styles.sectionWrap}>
+            <SectionHeader
+              title={t('engServicesTitle')}
+              subtitle={t('engServicesSub')}
+            />
+            <View style={styles.engRow}>
+              {[
+                {
+                  icon: 'build-outline',
+                  title: t('engInstallTitle'),
+                  desc: t('engInstallDesc'),
+                },
+                {
+                  icon: 'settings-outline',
+                  title: t('engServiceTitle'),
+                  desc: t('engServiceDesc'),
+                },
+                {
+                  icon: 'shield-checkmark-outline',
+                  title: t('engMaintTitle'),
+                  desc: t('engMaintDesc'),
+                },
+              ].map((srv) => (
+                <TouchableOpacity
+                  key={srv.title}
+                  style={styles.engCard}
+                  activeOpacity={0.85}
+                  onPress={() => navigation.navigate('Inquiry')}
+                >
+                  <View style={styles.engIconBox}>
+                    <Ionicons name={srv.icon} size={20} color={COLORS.primary} />
+                  </View>
+                  <Text style={styles.engBookLabel}>Book</Text>
+                  <Text style={styles.engTitle} numberOfLines={1}>{srv.title}</Text>
+                  <Text style={styles.engDesc} numberOfLines={2}>{srv.desc}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+
+          {/* ── Admin Event Highlight Banner (Auto-hides if no events) ── */}
+          {homeData?.events && homeData.events.length > 0 && homeData.events[0]?.image ? (
+            <TouchableOpacity
+              style={styles.eventHighlightWrap}
+              activeOpacity={0.9}
+              onPress={() => navigation.navigate('Events')}
+            >
+              <CachedImage
+                source={{ uri: homeData.events[0].image }}
+                style={styles.eventHighlightImg}
+                resizeMode="cover"
+              />
+              <View style={styles.eventHighlightBadge}>
+                <Ionicons name="calendar" size={12} color={COLORS.white} />
+                <Text style={styles.eventHighlightBadgeText}>{t('upcomingEvent')}</Text>
+              </View>
+            </TouchableOpacity>
+          ) : null}
+
 
 
 
           {/* ── Search by Machine (Manufacturers) ── */}
           <View style={styles.sectionWrap}>
-            <SectionHeader title="Search by Machine" subtitle="Explore A Wide Range of Machines From Our Catalog" />
+            <SectionHeader title={t('searchByMachine')} subtitle={t('searchByMachineSub')} />
             <FlatList
               data={(() => {
                 let mfrs = [...(homeData?.manufacturers || [])];
@@ -221,12 +292,12 @@ export default function HomeScreen({ navigation }) {
                   <Text style={styles.catboxTitle} numberOfLines={2} ellipsizeMode="tail">{item.name}</Text>
                   <View style={styles.catboxImageContainer}>
                     {item.image ? (
-                      <Image source={{ uri: item.image }} style={styles.catboxImage} />
+                      <CachedImage source={{ uri: item.image }} style={styles.catboxImage} resizeMode="contain" />
                     ) : (
                       <Ionicons name="image-outline" size={40} color={COLORS.border} />
                     )}
                   </View>
-                  <Text style={styles.catboxSubtitle}>Machines</Text>
+                  <Text style={styles.catboxSubtitle}>{t('machines')}</Text>
                 </TouchableOpacity>
               )}
             />
@@ -234,7 +305,7 @@ export default function HomeScreen({ navigation }) {
 
           {/* ── Search by Colour ── */}
           <View style={styles.sectionWrap}>
-            <SectionHeader title="Search by Colour" subtitle="Select Our Creations From A Exquisite Collection Of Hues" />
+            <SectionHeader title={t('searchByColor')} subtitle={t('searchByColorSub')} />
             <FlatList
               data={[6, 5, 4, 2, 1]}
               horizontal
@@ -260,9 +331,9 @@ export default function HomeScreen({ navigation }) {
                   >
                     <Text style={styles.colorBoxTitle} numberOfLines={2} ellipsizeMode="tail">{item} Colour</Text>
                     <View style={styles.colorBoxImageContainer}>
-                      <Image source={{ uri: bgImage }} style={styles.catboxImage} />
+                      <CachedImage source={{ uri: bgImage }} style={styles.catboxImage} resizeMode="contain" />
                     </View>
-                    <Text style={styles.catboxSubtitle}>Machines</Text>
+                    <Text style={styles.catboxSubtitle}>{t('machines')}</Text>
                   </TouchableOpacity>
                 );
               }}
@@ -272,8 +343,8 @@ export default function HomeScreen({ navigation }) {
           {/* ── Featured Inventory ── */}
           <View style={styles.sectionWrap}>
             <SectionHeader
-              title="Featured Inventory"
-              subtitle="Premium refurbished offset presses"
+              title={t('featuredInventory')}
+              subtitle={t('featuredInventorySub')}
               onSeeAll={() => navigation.navigate('MachinesTab')}
             />
             <View style={styles.gridWrap}>
@@ -289,13 +360,13 @@ export default function HomeScreen({ navigation }) {
           {homeData?.events && homeData.events.length > 0 && (
             <View style={styles.sectionWrap}>
               <SectionHeader
-                title="Latest Events"
-                subtitle="Join us at these industry exhibitions and fairs"
+                title={t('latestEvents')}
+                subtitle={t('latestEventsSub')}
               />
               <BannerCarousel 
                 data={homeData.events.map(e => ({ 
-                  id: e.event_id.toString(), 
-                  image: e.image, 
+                  id: e.event_id.toString(),
+                  image: e.image,
                   title: e.event_name,
                   subtitle: e.event_start_date ? new Date(e.event_start_date).toLocaleDateString() : 'Upcoming'
                 }))} 
@@ -309,8 +380,8 @@ export default function HomeScreen({ navigation }) {
           {/* ── Warehouse & Inventory ── */}
           <View style={styles.sectionWrap}>
             <SectionHeader
-              title="Our Warehouse & Machine Inventory"
-              subtitle="Premium printing solutions ready for dispatch"
+              title={t('warehouseInventory')}
+              subtitle={t('warehouseInventorySub')}
             />
             <Text style={{ paddingHorizontal: 20, fontSize: 13, color: COLORS.textSecondary, marginBottom: 15, lineHeight: 20 }}>
               Our warehouse is home to a wide range of carefully selected used offset printing machines from leading brands like Komori, Heidelberg, and Polar. Every machine is thoroughly inspected by our technical team before dispatch, ensuring quality, reliability, and readiness for installation.
@@ -332,7 +403,7 @@ export default function HomeScreen({ navigation }) {
               keyExtractor={(item, index) => index.toString()}
               renderItem={({ item }) => (
                 <View style={{ width: width * 0.75, height: 200, borderRadius: 16, overflow: 'hidden', marginHorizontal: 8, ...SHADOWS.medium, borderWidth: 1, borderColor: COLORS.lightGray }}>
-                  <Image source={{ uri: item }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+                  <CachedImage source={{ uri: item }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
                 </View>
               )}
             />
@@ -342,8 +413,8 @@ export default function HomeScreen({ navigation }) {
           {homeData?.testimonials && homeData.testimonials.length > 0 && (
             <View style={styles.sectionWrap}>
               <SectionHeader
-                title="What Our Clients Have To Say"
-                subtitle="Our esteemed clientele includes some of the most renowned names in the industry. Here is what they have to say about our exceptional services:"
+                title={t('clientsSayTitle')}
+                subtitle={t('clientsSaySub')}
               />
               <FlatList
                 data={homeData.testimonials}
@@ -362,13 +433,13 @@ export default function HomeScreen({ navigation }) {
           {homeData?.partners && homeData.partners.length > 0 && (
             <View style={styles.sectionWrap}>
               <SectionHeader
-                title="Our Partners"
-                subtitle="Brands we trust and work with"
+                title={t('ourPartners')}
+                subtitle={t('partnersSub')}
               />
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 16 }}>
                 {homeData.partners.map(partner => (
                   <View key={partner.id} style={{ width: 100, height: 100, backgroundColor: COLORS.white, borderRadius: 12, justifyContent: 'center', alignItems: 'center', ...SHADOWS.light, padding: 10, borderWidth: 1, borderColor: COLORS.border }}>
-                    <Image source={{ uri: partner.image }} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
+                    <CachedImage source={{ uri: partner.image }} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
                   </View>
                 ))}
               </ScrollView>
@@ -377,11 +448,11 @@ export default function HomeScreen({ navigation }) {
 
           {/* ── B2B Promo ── */}
           <TouchableOpacity style={styles.promoBanner} activeOpacity={0.9} onPress={() => navigation.navigate('Inquiry')}>
-            <Image source={{uri: 'https://images.unsplash.com/photo-1572989146199-5fcc02f231e3?q=80&w=800&auto=format&fit=crop'}} style={styles.promoImage} />
+            <CachedImage source={{uri: 'https://images.unsplash.com/photo-1572989146199-5fcc02f231e3?q=80&w=800&auto=format&fit=crop'}} style={styles.promoImage} />
             <View style={styles.promoOverlay}>
-              <Text style={styles.promoTitle}>Pan-India Installation</Text>
-              <Text style={styles.promoSub}>Expert engineering support and reliable after-sales service.</Text>
-              <View style={styles.promoBtn}><Text style={styles.promoBtnText}>Request a Quote</Text></View>
+              <Text style={styles.promoTitle}>{t('promoTitle')}</Text>
+              <Text style={styles.promoSub}>{t('promoSub')}</Text>
+              <View style={styles.promoBtn}><Text style={styles.promoBtnText}>{t('requestQuote')}</Text></View>
             </View>
           </TouchableOpacity>
 
@@ -411,15 +482,123 @@ export default function HomeScreen({ navigation }) {
   );
 }
 
+function EngineeringMarquee({ onPress, badgeText, text }) {
+  const scrollX = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const anim = Animated.loop(
+      Animated.timing(scrollX, {
+        toValue: -700,
+        duration: 14000,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      })
+    );
+    anim.start();
+    return () => anim.stop();
+  }, [scrollX]);
+
+  return (
+    <TouchableOpacity style={styles.marqueeWrap} activeOpacity={0.85} onPress={onPress}>
+      <View style={styles.marqueeBadge}>
+        <Ionicons name="construct" size={13} color={COLORS.white} />
+        <Text style={styles.marqueeBadgeText}>{badgeText}</Text>
+      </View>
+      <View style={styles.marqueeTrack}>
+        <Animated.View style={{ flexDirection: 'row', transform: [{ translateX: scrollX }] }}>
+          <Text style={styles.marqueeText} numberOfLines={1}>{text}{text}</Text>
+        </Animated.View>
+      </View>
+    </TouchableOpacity>
+  );
+}
+
 const styles = StyleSheet.create({
   container: { flex: 1 },
   loaderContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   navbar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: COLORS.secondary, borderBottomWidth: 1, borderBottomColor: COLORS.border, zIndex: 10 },
   navLeft: { flexDirection: 'row', alignItems: 'center' },
-  logo: { width: 140, height: 36 },
-  navIcons: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  logo: { width: 120, height: 34 },
+  navIcons: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   navIconBtn: { padding: 8, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 8 },
-  bannerContainer: { paddingTop: 16, paddingBottom: 24, backgroundColor: COLORS.surface, borderBottomLeftRadius: 24, borderBottomRightRadius: 24, ...SHADOWS.light, marginBottom: 20 },
+  quoteBtn: { backgroundColor: COLORS.primary, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 8 },
+  quoteBtnText: { color: COLORS.white, fontSize: 11, fontWeight: '700' },
+  bannerContainer: { paddingTop: 16, paddingBottom: 24, backgroundColor: COLORS.surface, borderBottomLeftRadius: 24, borderBottomRightRadius: 24, ...SHADOWS.light, marginBottom: 14 },
+  engRow: {
+    flexDirection: 'row',
+    paddingHorizontal: 16,
+    gap: 8,
+  },
+  engCard: {
+    flex: 1,
+    backgroundColor: COLORS.white,
+    borderRadius: 12,
+    padding: 10,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    ...SHADOWS.light,
+  },
+  engIconBox: {
+    width: 34,
+    height: 34,
+    borderRadius: 9,
+    backgroundColor: '#EFF6FF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 7,
+  },
+  engBookLabel: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: '#0F172A',
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    marginBottom: 1,
+  },
+  engTitle: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: '#0F172A',
+    marginBottom: 3,
+    textAlign: 'center',
+  },
+  engDesc: {
+    fontSize: 10,
+    color: '#475569',
+    lineHeight: 14,
+    textAlign: 'center',
+  },
+  eventHighlightWrap: {
+    marginHorizontal: 16,
+    marginBottom: 20,
+    borderRadius: 16,
+    overflow: 'hidden',
+    backgroundColor: COLORS.surface,
+    ...SHADOWS.medium,
+  },
+  eventHighlightImg: {
+    width: '100%',
+    height: 170,
+  },
+  eventHighlightBadge: {
+    position: 'absolute',
+    top: 10,
+    left: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(20, 43, 72, 0.88)',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 20,
+    gap: 5,
+  },
+  eventHighlightBadgeText: {
+    color: COLORS.white,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.5,
+  },
   section: { paddingBottom: 24 },
   sectionWrap: { paddingBottom: 30 },
   gridWrap: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingHorizontal: 20 },

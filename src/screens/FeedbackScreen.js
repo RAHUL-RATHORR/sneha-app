@@ -1,35 +1,71 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView, Platform } from 'react-native';
+import { View, Text, TextInput, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView, Platform, Image, ActivityIndicator } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { COLORS, SHADOWS } from '../constants/theme';
 import Toast from '../components/Toast';
+import { submitFeedback } from '../api/services';
+import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function FeedbackScreen() {
   const navigation = useNavigation();
+  const { user, userToken } = useAuth();
+  const { t } = useLanguage();
   const [feedback, setFeedback] = useState('');
-  
+  const [imageUri, setImageUri] = useState(null);
+  const [sending, setSending] = useState(false);
+  const [toastMsg, setToastMsg] = useState('Feedback sent successfully!');
+  const [toastType, setToastType] = useState('success');
   const [showToast, setShowToast] = useState(false);
 
-  const handleSend = () => {
-    if (!feedback.trim()) return;
-    
-    // API Call goes here
-    
-    setShowToast(true);
-    setTimeout(() => {
-      navigation.goBack();
-    }, 1500);
+  const handleSend = async () => {
+    if (!feedback.trim() || sending) return;
+    setSending(true);
+    try {
+      await submitFeedback({
+        feedback_desc: feedback.trim(),
+        user_token: userToken || user?.user_token || user?.token || '',
+        feedback_image: imageUri,
+      });
+      setToastMsg('Thank you for your feedback!');
+      setToastType('success');
+      setShowToast(true);
+      setTimeout(() => {
+        navigation.goBack();
+      }, 1500);
+    } catch (error) {
+      console.log('[Feedback error]:', error?.response?.data || error?.message || error);
+      const errMsg = error?.response?.data?.message || error?.message || 'Failed to send feedback.';
+      setToastMsg(errMsg);
+      setToastType('error');
+      setShowToast(true);
+    } finally {
+      setSending(false);
+    }
   };
 
-  const isSendDisabled = !feedback.trim();
+  const pickImage = async () => {
+    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) return;
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      quality: 0.5,
+    });
+    if (!result.canceled && result.assets?.[0]?.uri) {
+      setImageUri(result.assets[0].uri);
+    }
+  };
+
+  const isSendDisabled = !feedback.trim() || sending;
 
   return (
     <SafeAreaView style={styles.safeArea}>
       {showToast && (
         <Toast 
-          message="Feedback sent successfully!" 
-          type="success" 
+          message={toastMsg} 
+          type={toastType} 
           onHide={() => setShowToast(false)} 
         />
       )}
@@ -40,14 +76,18 @@ export default function FeedbackScreen() {
           <Ionicons name="close" size={24} color={COLORS.white} />
         </TouchableOpacity>
         
-        <Text style={styles.headerTitle}>Send feedback</Text>
+        <Text style={styles.headerTitle}>{t('sendFeedback')}</Text>
         
         <TouchableOpacity 
           style={[styles.sendBtn, isSendDisabled ? styles.sendBtnDisabled : styles.sendBtnActive]} 
           onPress={handleSend}
           disabled={isSendDisabled}
         >
-          <Text style={[styles.sendBtnText, isSendDisabled ? styles.sendBtnTextDisabled : styles.sendBtnTextActive]}>Send</Text>
+          {sending ? (
+            <ActivityIndicator size="small" color={COLORS.primary} />
+          ) : (
+            <Text style={[styles.sendBtnText, isSendDisabled ? styles.sendBtnTextDisabled : styles.sendBtnTextActive]}>Send</Text>
+          )}
         </TouchableOpacity>
       </View>
 
@@ -70,12 +110,34 @@ export default function FeedbackScreen() {
         <Text style={styles.sectionTitle}>Screenshots or recordings (optional)</Text>
         
         <View style={styles.mediaContainer}>
-          <TouchableOpacity style={styles.addMediaBtn}>
-            <Ionicons name="image-outline" size={32} color={COLORS.secondary} />
-            <View style={styles.addIconBadge}>
-              <Ionicons name="add" size={12} color={COLORS.white} />
+          {imageUri ? (
+            <View style={{ position: 'relative' }}>
+              <Image source={{ uri: imageUri }} style={{ width: 90, height: 90, borderRadius: 12 }} />
+              <TouchableOpacity
+                onPress={() => setImageUri(null)}
+                style={{
+                  position: 'absolute',
+                  top: -6,
+                  right: -6,
+                  backgroundColor: '#EF4444',
+                  width: 22,
+                  height: 22,
+                  borderRadius: 11,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+              >
+                <Ionicons name="close" size={14} color={COLORS.white} />
+              </TouchableOpacity>
             </View>
-          </TouchableOpacity>
+          ) : (
+            <TouchableOpacity style={styles.addMediaBtn} onPress={pickImage}>
+              <Ionicons name="image-outline" size={32} color={COLORS.secondary} />
+              <View style={styles.addIconBadge}>
+                <Ionicons name="add" size={12} color={COLORS.white} />
+              </View>
+            </TouchableOpacity>
+          )}
         </View>
         
         <Text style={styles.helperText}>

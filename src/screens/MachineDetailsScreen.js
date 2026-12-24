@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, Image, ScrollView, TouchableOpacity, FlatList, Linking, Dimensions, ActivityIndicator } from 'react-native';
+import CachedImage from '../components/CachedImage';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList, Linking, Dimensions, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import { useAppContext } from '../context/AppContext';
@@ -106,7 +107,7 @@ export default function MachineDetailsScreen({ route, navigation }) {
             }}
             keyExtractor={(_, i) => i.toString()}
             renderItem={({ item }) => (
-              <Image source={{ uri: item }} style={styles.heroImage} resizeMode="cover" />
+              <CachedImage source={{ uri: item }} style={styles.heroImage} resizeMode="cover" />
             )}
           />
           <TouchableOpacity style={styles.heartBtn} onPress={() => toggleFavorite(product.product_id)}>
@@ -176,7 +177,7 @@ export default function MachineDetailsScreen({ route, navigation }) {
                 const relImage = item.product_image ? `${BASE_IMG_URL}${item.product_image}` : 'https://via.placeholder.com/150';
                 return (
                   <TouchableOpacity style={styles.relatedCard} onPress={() => navigation.push('MachineDetails', { id: item.product_id, slug: item.product_slug || item.slug })}>
-                    <Image source={{ uri: relImage }} style={styles.relatedImage} resizeMode="cover" />
+                    <CachedImage source={{ uri: relImage }} style={styles.relatedImage} resizeMode="cover" />
                     <View style={styles.relatedInfo}>
                       <Text style={styles.relatedName} numberOfLines={2}>{item.product_name}</Text>
                       {item.year?.year_name || item.colour?.color_name ? (

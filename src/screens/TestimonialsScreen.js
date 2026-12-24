@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { View, Text, StyleSheet, FlatList, Image, Dimensions, ScrollView } from 'react-native';
+import CachedImage from '../components/CachedImage';
+import { View, Text, StyleSheet, FlatList, Dimensions, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import { testimonials } from '../constants/dummyData';
@@ -17,7 +18,7 @@ function FullTestimonialCard({ item }) {
       </View>
       <Text style={styles.text}>"{item.text}"</Text>
       <View style={styles.user}>
-        <Image source={{ uri: item.image }} style={styles.avatar} />
+        <CachedImage source={{ uri: item.image }} style={styles.avatar} />
         <View>
           <Text style={styles.name}>{item.name}</Text>
           <Text style={styles.company}>{item.company}</Text>
@@ -69,7 +70,7 @@ export default function TestimonialsScreen() {
         {testimonials.map(item => (
           <View key={item.id} style={styles.listCard}>
             <View style={styles.listHeader}>
-              <Image source={{ uri: item.image }} style={styles.listAvatar} />
+              <CachedImage source={{ uri: item.image }} style={styles.listAvatar} />
               <View>
                 <Text style={styles.name}>{item.name}</Text>
                 <Text style={styles.company}>{item.company}</Text>

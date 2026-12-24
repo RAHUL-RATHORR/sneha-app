@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Linking, Platform
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import Screen from '../components/Screen';
+import { useLanguage } from '../context/LanguageContext';
 
 const contactInfo = [
   { icon: 'business', label: 'Company', value: 'Sneha Graphics & Solutions' },
@@ -13,6 +14,7 @@ const contactInfo = [
 ];
 
 export default function ContactScreen({ navigation }) {
+  const { t } = useLanguage();
   const handleCall = (num) => Linking.openURL(`tel:${num}`);
   const handleEmail = () => Linking.openURL('mailto:snehagraphicssolutions@gmail.com');
   const handleWhatsApp = () => Linking.openURL('https://wa.me/919799968351?text=Hello, I need help with a machine');
@@ -40,14 +42,14 @@ export default function ContactScreen({ navigation }) {
             <View style={[styles.iconCircle, { backgroundColor: '#FFF7ED' }]}>
               <Ionicons name="call" size={28} color={COLORS.primary} />
             </View>
-            <Text style={styles.quickBtnText}>Call Now</Text>
+            <Text style={styles.quickBtnText}>{t('callNow')}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.quickBtn} onPress={handleEmail} activeOpacity={0.8}>
             <View style={[styles.iconCircle, { backgroundColor: '#F0F4FF' }]}>
               <Ionicons name="mail" size={28} color="#3B82F6" />
             </View>
-            <Text style={styles.quickBtnText}>Email Us</Text>
+            <Text style={styles.quickBtnText}>{t('emailUs')}</Text>
           </TouchableOpacity>
         </View>
 
@@ -73,7 +75,7 @@ export default function ContactScreen({ navigation }) {
 
         {/* Map Placeholder */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Warehouse Location</Text>
+          <Text style={styles.sectionTitle}>{t('warehouseLocation')}</Text>
           <View style={styles.mapCard}>
             <View style={styles.mapIconWrap}>
               <Ionicons name="map" size={40} color={COLORS.primary} />
@@ -82,7 +84,7 @@ export default function ContactScreen({ navigation }) {
             <Text style={styles.mapSub}>Plot No.21, AD Industrial Area near by Ratan Industrial Area, Village- Harsooliya, Tehsil- Phagi, Jaipur, Rajasthan, India, 303904</Text>
             <TouchableOpacity style={styles.mapBtn} onPress={() => Linking.openURL('https://www.google.com/maps?num=10&sca_esv=3d4a812c9ccd5f2a&rlz=1C5GCEM_enIN1198IN1198&sxsrf=APpeQnvRJCKuZ6WI4fYIRAoxnTGcDrtEyg:1791280042219&kgmid=/g/11trk2bby1&shem=dlvs1,epsd1,esd2e,ltae,rimspwouoe&shndl=30&kgs=c51ad8ceae34f4a9&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KZ1-XmVPuW05MSbx0vX0-J2l&daddr=Plot+No.21,+near+by+Ratan+Industrial+Area+Road,+AD+Industrial+Area,+Harsooliya,+Rajasthan+303904')} activeOpacity={0.8}>
               <Ionicons name="navigate" size={16} color={COLORS.white} />
-              <Text style={styles.mapBtnText}>Get Directions</Text>
+              <Text style={styles.mapBtnText}>{t('getDirections')}</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -92,7 +94,7 @@ export default function ContactScreen({ navigation }) {
           <Text style={styles.ctaTitle}>Need a specific machine?</Text>
           <Text style={styles.ctaSubtitle}>Drop an enquiry and let our experts find it for you.</Text>
           <TouchableOpacity style={styles.ctaBtn} onPress={() => navigation.navigate('Inquiry')} activeOpacity={0.8}>
-            <Text style={styles.ctaBtnText}>Send Enquiry Now</Text>
+            <Text style={styles.ctaBtnText}>{t('sendEnquiryNow')}</Text>
           </TouchableOpacity>
         </View>
 

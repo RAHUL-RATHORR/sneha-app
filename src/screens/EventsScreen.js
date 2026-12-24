@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, Image, ScrollView, Modal } from 'react-native';
+import CachedImage from '../components/CachedImage';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, ScrollView, Modal } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import { events } from '../constants/dummyData';
@@ -7,7 +8,7 @@ import { events } from '../constants/dummyData';
 function EventCard({ event, onPress }) {
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.85}>
-      <Image source={{ uri: event.image }} style={styles.cardImage} resizeMode="cover" />
+      <CachedImage source={{ uri: event.image }} style={styles.cardImage} resizeMode="cover" />
       <View style={styles.cardBadge}>
         <Text style={styles.cardBadgeText}>Exhibition</Text>
       </View>
@@ -77,7 +78,7 @@ export default function EventsScreen({ navigation }) {
             
             {selectedEvent && (
               <ScrollView showsVerticalScrollIndicator={false}>
-                <Image source={{ uri: selectedEvent.image }} style={{ width: '100%', height: 200, borderRadius: 16, marginBottom: 20 }} resizeMode="cover" />
+                <CachedImage source={{ uri: selectedEvent.image }} style={{ width: '100%', height: 200, borderRadius: 16, marginBottom: 20 }} resizeMode="cover" />
                 <View style={styles.cardBadge}>
                   <Text style={styles.cardBadgeText}>Exhibition</Text>
                 </View>

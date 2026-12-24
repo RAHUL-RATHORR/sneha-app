@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { COLORS, SHADOWS } from '../constants/theme';
 import Toast from '../components/Toast';
+import { useLanguage } from '../context/LanguageContext';
 
 const LANGUAGES = [
   { id: 'en', native: 'English', english: 'English' },
@@ -18,11 +19,12 @@ const LANGUAGES = [
 
 export default function LanguageScreen() {
   const navigation = useNavigation();
-  const [selectedLanguage, setSelectedLanguage] = useState('en');
+  const { language, setLanguage, t } = useLanguage();
+  const [selectedLanguage, setSelectedLanguage] = useState(language);
   const [showToast, setShowToast] = useState(false);
 
-  const handleConfirm = () => {
-    // Save language preference logic here
+  const handleConfirm = async () => {
+    await setLanguage(selectedLanguage);
     setShowToast(true);
     setTimeout(() => {
       navigation.goBack();
@@ -33,7 +35,7 @@ export default function LanguageScreen() {
     <SafeAreaView style={styles.safeArea}>
       {showToast && (
         <Toast 
-          message="Language preference saved!" 
+          message={t('languageSaved')} 
           type="success" 
           onHide={() => setShowToast(false)} 
         />
@@ -44,7 +46,7 @@ export default function LanguageScreen() {
         <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
           <Ionicons name="arrow-back" size={24} color={COLORS.white} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>App Language</Text>
+        <Text style={styles.headerTitle}>{t('appLanguage')}</Text>
         <View style={{ width: 40 }} />
       </View>
 

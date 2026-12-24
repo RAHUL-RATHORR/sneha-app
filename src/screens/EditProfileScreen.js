@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import CachedImage from '../components/CachedImage';
 import {
   View,
   Text,
@@ -9,8 +10,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   ActivityIndicator,
-  Image,
-} from 'react-native';
+  } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import Screen from '../components/Screen';
@@ -94,7 +94,7 @@ export default function EditProfileScreen() {
           <View style={styles.avatarSection}>
             <View style={styles.avatarWrap}>
               {user?.user_profile ? (
-                <Image source={{ uri: user.user_profile }} style={styles.avatarImg} />
+                <CachedImage source={{ uri: user.user_profile }} style={styles.avatarImg} />
               ) : (
                 <View style={styles.avatarPlaceholder}>
                   <Ionicons name="person" size={44} color={COLORS.secondary} />

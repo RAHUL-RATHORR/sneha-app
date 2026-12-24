@@ -34,12 +34,14 @@ import PrivacyPolicyScreen from '../screens/PrivacyPolicyScreen';
 import TermsConditionScreen from '../screens/TermsConditionScreen';
 import FeedbackScreen from '../screens/FeedbackScreen';
 import LanguageScreen from '../screens/LanguageScreen';
+import { useLanguage } from '../context/LanguageContext';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
 function TabNavigator() {
   const insets = useSafeAreaInsets();
+  const { t } = useLanguage();
   const bottomInset = Math.max(insets.bottom, 8);
 
   return (
@@ -74,11 +76,11 @@ function TabNavigator() {
         tabBarLabelStyle: { fontSize: 11, fontWeight: '600', paddingBottom: 2 },
       })}
     >
-      <Tab.Screen name="HomeTab" component={HomeScreen} options={{ title: 'Home' }} />
-      <Tab.Screen name="MachinesTab" component={MachinesScreen} options={{ title: 'Machines' }} />
-      <Tab.Screen name="ClientsTab" component={ClientsScreen} options={{ title: 'Clients' }} />
-      <Tab.Screen name="ServicesTab" component={ServicesScreen} options={{ title: 'Services' }} />
-      <Tab.Screen name="SettingsTab" component={SettingsScreen} options={{ title: 'Settings' }} />
+      <Tab.Screen name="HomeTab" component={HomeScreen} options={{ title: t('home') }} />
+      <Tab.Screen name="MachinesTab" component={MachinesScreen} options={{ title: t('machines') }} />
+      <Tab.Screen name="ClientsTab" component={ClientsScreen} options={{ title: t('clients') }} />
+      <Tab.Screen name="ServicesTab" component={ServicesScreen} options={{ title: t('services') }} />
+      <Tab.Screen name="SettingsTab" component={SettingsScreen} options={{ title: t('settings') }} />
     </Tab.Navigator>
   );
 }

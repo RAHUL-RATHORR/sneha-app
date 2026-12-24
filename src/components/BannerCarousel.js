@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { View, Image, StyleSheet, Dimensions, FlatList, Text, TouchableOpacity } from 'react-native';
+import CachedImage from './CachedImage';
+import { View, StyleSheet, Dimensions, FlatList, Text, TouchableOpacity } from 'react-native';
 import { COLORS, SHADOWS } from '../constants/theme';
 
 const { width } = Dimensions.get('window');
@@ -35,7 +36,7 @@ export default function BannerCarousel({ data }) {
         renderItem={({ item }) => (
           <View style={styles.slide}>
             <View style={styles.imageWrap}>
-              <Image
+              <CachedImage
                 source={{ uri: item.image }}
                 style={styles.image}
                 resizeMode="cover"

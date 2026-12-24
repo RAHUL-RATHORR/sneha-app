@@ -1,11 +1,14 @@
 import React, { useRef } from 'react';
-import { View, Text, StyleSheet, Image, TouchableOpacity, Animated } from 'react-native';
+import CachedImage from './CachedImage';
+import { View, Text, StyleSheet, TouchableOpacity, Animated } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import { useAppContext } from '../context/AppContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function MachineCard({ machine, onPress, isListView = false }) {
   const { favorites, toggleFavorite } = useAppContext();
+  const { t } = useLanguage();
   
   // Dynamic API Field Fallbacks
   const id = machine.id || machine.product_id;
@@ -53,7 +56,7 @@ export default function MachineCard({ machine, onPress, isListView = false }) {
         onPressOut={handlePressOut}
       >
         <Animated.View style={[listStyles.card, { transform: [{ scale: scaleValue }] }]}>
-          <Image source={{ uri: imageUri }} style={listStyles.image} resizeMode="cover" />
+          <CachedImage source={{ uri: imageUri }} style={listStyles.image} resizeMode="cover" />
           <View style={listStyles.info}>
             <View style={listStyles.headerRow}>
               <Text style={listStyles.brand}>{machine.brand || 'BRAND'}</Text>
@@ -71,10 +74,7 @@ export default function MachineCard({ machine, onPress, isListView = false }) {
 
             <View style={listStyles.footer}>
               <TouchableOpacity style={listStyles.enquireBtn} onPress={onPress}>
-                <Text style={listStyles.enquireBtnText}>Enquire Now</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={() => toggleFavorite(id)} style={listStyles.favBtn}>
-                <Ionicons name={isFavorite ? 'bookmark' : 'bookmark-outline'} size={20} color={isFavorite ? COLORS.primary : COLORS.textMuted} />
+                <Text style={listStyles.enquireBtnText}>{t('enquireNow')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -92,17 +92,12 @@ export default function MachineCard({ machine, onPress, isListView = false }) {
     >
       <Animated.View style={[styles.card, { transform: [{ scale: scaleValue }] }]}>
         <View style={styles.imageWrap}>
-          <Image source={{ uri: imageUri }} style={styles.image} resizeMode="cover" />
+          <CachedImage source={{ uri: imageUri }} style={styles.image} resizeMode="cover" />
           {machine.featured || machine.product_featured === 1 ? (
             <View style={styles.featuredBadge}>
               <Text style={styles.featuredText}>FEATURED</Text>
             </View>
           ) : null}
-          <TouchableOpacity style={styles.favIcon} onPress={() => toggleFavorite(id)}>
-            <View style={styles.glassCircle}>
-              <Ionicons name={isFavorite ? 'bookmark' : 'bookmark-outline'} size={16} color={isFavorite ? COLORS.primary : COLORS.secondary} />
-            </View>
-          </TouchableOpacity>
         </View>
         <View style={styles.info}>
           <Text style={styles.brand}>{machine.brand || 'BRAND'}</Text>

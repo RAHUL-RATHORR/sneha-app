@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert, Image, Linking } from 'react-native';
+import CachedImage from '../components/CachedImage';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert, Linking } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, CommonActions } from '@react-navigation/native';
 import Screen from '../components/Screen';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function SettingsScreen() {
   const navigation = useNavigation();
   const { user, isLoggedIn, logout, deleteAccount } = useAuth();
+  const { t } = useLanguage();
   const [policiesExpanded, setPoliciesExpanded] = useState(false);
 
   const handleLogout = () => {
@@ -79,7 +82,7 @@ export default function SettingsScreen() {
         
         {/* Profile Card Header */}
         <View style={styles.profileSection}>
-          <Image source={{ uri: avatarUrl }} style={styles.profileImage} />
+          <CachedImage source={{ uri: avatarUrl }} style={styles.profileImage} />
           <View style={styles.profileInfo}>
             <Text style={styles.profileName}>{fullName}</Text>
             <Text style={styles.profileEmail} numberOfLines={1}>{email}</Text>
@@ -97,7 +100,7 @@ export default function SettingsScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Support & Info</Text>
+          <Text style={styles.sectionTitle}>{t('supportFeedback')}</Text>
           
           <TouchableOpacity
             style={styles.rowButton}
@@ -107,7 +110,7 @@ export default function SettingsScreen() {
             <View style={[styles.rowIconWrap, { backgroundColor: '#F59E0B' }]}>
               <Ionicons name="call" size={20} color={COLORS.white} />
             </View>
-            <Text style={styles.rowLabel}>Contact Us</Text>
+            <Text style={styles.rowLabel}>{t('helpContact')}</Text>
             <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
           </TouchableOpacity>
 
@@ -121,7 +124,7 @@ export default function SettingsScreen() {
             <View style={[styles.rowIconWrap, { backgroundColor: '#3B82F6' }]}>
               <Ionicons name="information-circle" size={20} color={COLORS.white} />
             </View>
-            <Text style={styles.rowLabel}>About Us</Text>
+            <Text style={styles.rowLabel}>{t('aboutUs')}</Text>
             <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
           </TouchableOpacity>
 
@@ -137,7 +140,7 @@ export default function SettingsScreen() {
             <View style={[styles.rowIconWrap, { backgroundColor: '#EC4899' }]}>
               <Ionicons name="trophy" size={20} color={COLORS.white} />
             </View>
-            <Text style={styles.rowLabel}>Achievements</Text>
+            <Text style={styles.rowLabel}>{t('achievements')}</Text>
             <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
           </TouchableOpacity>
 
@@ -151,7 +154,7 @@ export default function SettingsScreen() {
             <View style={[styles.rowIconWrap, { backgroundColor: '#14B8A6' }]}>
               <Ionicons name="chatbox-ellipses" size={20} color={COLORS.white} />
             </View>
-            <Text style={styles.rowLabel}>Send Feedback</Text>
+            <Text style={styles.rowLabel}>{t('sendFeedback')}</Text>
             <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
           </TouchableOpacity>
 
@@ -165,7 +168,7 @@ export default function SettingsScreen() {
             <View style={[styles.rowIconWrap, { backgroundColor: '#6B7280' }]}>
               <Ionicons name="document-text" size={20} color={COLORS.white} />
             </View>
-            <Text style={styles.rowLabel}>Our Policies</Text>
+            <Text style={styles.rowLabel}>{t('policiesLegal')}</Text>
             <Ionicons name={policiesExpanded ? "chevron-up" : "chevron-down"} size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
           </TouchableOpacity>
 
@@ -185,7 +188,7 @@ export default function SettingsScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Account</Text>
+          <Text style={styles.sectionTitle}>{t('account')}</Text>
           
           <TouchableOpacity
             style={styles.rowButton}
@@ -195,7 +198,7 @@ export default function SettingsScreen() {
             <View style={[styles.rowIconWrap, { backgroundColor: '#3B82F6' }]}>
               <Ionicons name="language" size={20} color={COLORS.white} />
             </View>
-            <Text style={styles.rowLabel}>App Language</Text>
+            <Text style={styles.rowLabel}>{t('appLanguage')}</Text>
             <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
           </TouchableOpacity>
           
@@ -213,7 +216,7 @@ export default function SettingsScreen() {
             <View style={[styles.rowIconWrap, { backgroundColor: '#10B981' }]}>
               <Ionicons name="person" size={20} color={COLORS.white} />
             </View>
-            <Text style={styles.rowLabel}>Personal Information</Text>
+            <Text style={styles.rowLabel}>{t('editProfile')}</Text>
             <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
           </TouchableOpacity>
 
@@ -233,7 +236,7 @@ export default function SettingsScreen() {
             <View style={[styles.rowIconWrap, { backgroundColor: '#8B5CF6' }]}>
               <Ionicons name="lock-closed" size={20} color={COLORS.white} />
             </View>
-            <Text style={styles.rowLabel}>Change Password</Text>
+            <Text style={styles.rowLabel}>{t('changePassword')}</Text>
             <Ionicons name="chevron-forward" size={20} color={COLORS.darkGray} style={{ marginLeft: 'auto' }} />
           </TouchableOpacity>
 
@@ -257,20 +260,27 @@ export default function SettingsScreen() {
 
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Follow Us</Text>
+          <Text style={styles.sectionTitle}>{t('followUs')}</Text>
           <View style={styles.socialRow}>
-            <TouchableOpacity style={styles.socialBtn} onPress={() => Linking.openURL('https://www.facebook.com/snehagraphicsandsolutions')}>
-              <Ionicons name="logo-facebook" size={28} color="#1877F2" />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.socialBtn} onPress={() => Linking.openURL('https://www.instagram.com/snehagraphicsandsoultions/')}>
-              <Ionicons name="logo-instagram" size={28} color="#E4405F" />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.socialBtn} onPress={() => Linking.openURL('https://www.youtube.com/@snehagraphicsandsolutions692')}>
-              <Ionicons name="logo-youtube" size={28} color="#FF0000" />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.socialBtn} onPress={() => Linking.openURL('https://t.me/+919214527136')}>
-              <Ionicons name="paper-plane" size={28} color="#0A66C2" />
-            </TouchableOpacity>
+            {[
+              { name: 'Facebook', icon: 'logo-facebook', color: '#1877F2', url: 'https://www.facebook.com/snehagraphicsandsolutions' },
+              { name: 'Instagram', icon: 'logo-instagram', color: '#E4405F', url: 'https://www.instagram.com/snehagraphicsandsoultions/' },
+              { name: 'YouTube', icon: 'logo-youtube', color: '#FF0000', url: 'https://www.youtube.com/@snehagraphicsandsolutions692' },
+              { name: 'Telegram', icon: 'paper-plane', color: '#0A66C2', url: 'https://t.me/+919214527136' },
+              { name: 'WhatsApp Channel', icon: 'logo-whatsapp', color: '#25D366', url: 'https://whatsapp.com/channel/0029Vb0n9vYG3R3ajjpiXp24' },
+            ].map((item) => (
+              <TouchableOpacity
+                key={item.name}
+                style={styles.socialItem}
+                onPress={() => Linking.openURL(item.url)}
+                activeOpacity={0.75}
+              >
+                <View style={styles.socialBtn}>
+                  <Ionicons name={item.icon} size={34} color={item.color} />
+                </View>
+                <Text style={styles.socialLabel}>{item.name}</Text>
+              </TouchableOpacity>
+            ))}
           </View>
         </View>
 
@@ -421,17 +431,30 @@ const styles = StyleSheet.create({
   },
   socialRow: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
     paddingVertical: 10,
+    rowGap: 18,
+  },
+  socialItem: {
+    width: '33%',
+    alignItems: 'center',
   },
   socialBtn: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
     backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
     ...SHADOWS.light,
+  },
+  socialLabel: {
+    marginTop: 6,
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#374151',
+    textAlign: 'center',
   },
   logoutContainer: {
     marginTop: 10,

@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TextInput, FlatList, TouchableOpacity, Image, A
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import Screen from '../components/Screen';
-import { getHomeData } from '../api/services';
+import { getHomeData, getProducts } from '../api/services';
 
 export default function SearchScreen({ navigation }) {
   const [search, setSearch] = useState('');
@@ -21,21 +21,40 @@ export default function SearchScreen({ navigation }) {
 
   const fetchData = async () => {
     try {
-      // In a real app, you might have a global search API endpoint. 
-      // For now, we'll use featured machines from home data as our searchable database.
-      const data = await getHomeData();
-      
-      const allMachines = (data.featuredProducts || []).map(p => {
-        const mfg = (data.manufacturer || []).find(m => m.manufacturer_id === p.product_manufacturer);
-        return {
-          id: p.product_id.toString(),
-          name: p.product_name,
+      const home = await getHomeData();
+      const manufacturers = home?.manufacturer || [];
+      const results = await Promise.all(
+        manufacturers.map((m) => getProducts('machines', m.manufacturer_slug).catch(() => null))
+      );
+
+      const seen = new Set();
+      const allMachines = [];
+      const addProduct = (p, basePath, mfgList) => {
+        const id = p.product_id?.toString();
+        if (!id || seen.has(id)) return;
+        seen.add(id);
+        const mfg = mfgList.find((m) => m.manufacturer_id === p.product_manufacturer);
+        allMachines.push({
+          id,
+          name: p.product_name || '',
           slug: p.product_slug,
-          brand: mfg ? mfg.manufacturer_name : 'Unknown',
-          image: data.paths.product_image + p.product_image,
+          brand: mfg ? mfg.manufacturer_name : (p.manufacturer?.manufacturer_name || 'Unknown'),
+          image: basePath + p.product_image,
           year: p.year?.year_name || 'N/A',
-        };
+        });
+      };
+
+      results.forEach((res) => {
+        if (!res) return;
+        const list = Array.isArray(res.products) ? res.products : res.products?.data || [];
+        const basePath = res.paths?.product_image || home?.paths?.product_image || '';
+        list.forEach((p) => addProduct(p, basePath, manufacturers));
       });
+
+      // Also include featuredProducts as fallback
+      (home?.featuredProducts || []).forEach((p) =>
+        addProduct(p, home?.paths?.product_image || '', manufacturers)
+      );
 
       setMachines(allMachines);
     } catch (error) {
@@ -45,10 +64,14 @@ export default function SearchScreen({ navigation }) {
     }
   };
 
-  const filteredMachines = machines.filter(m => 
-    m.name.toLowerCase().includes(search.toLowerCase()) || 
-    m.brand.toLowerCase().includes(search.toLowerCase())
-  );
+  const query = search.trim().toLowerCase();
+  const words = query ? query.split(/\s+/).filter(Boolean) : [];
+  const filteredMachines = words.length > 0
+    ? machines.filter(m => {
+        const searchable = `${m.name} ${m.brand} ${m.year}`.toLowerCase();
+        return words.every(w => searchable.includes(w));
+      })
+    : [];
 
   return (
     <Screen backgroundColor={COLORS.background}>

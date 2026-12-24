@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, FlatList, ScrollView, Image, TouchableOpacity, ActivityIndicator, Modal, Dimensions } from 'react-native';
+import CachedImage from '../components/CachedImage';
+import { View, Text, StyleSheet, FlatList, ScrollView, TouchableOpacity, ActivityIndicator, Modal, Dimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import { testimonials } from '../constants/dummyData';
 import { getClientsData } from '../api/services';
+import { useLanguage } from '../context/LanguageContext';
 import Screen from '../components/Screen';
 
 export default function ClientsScreen({ navigation }) {
+  const { t } = useLanguage();
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
   const [modalVisible, setModalVisible] = useState(false);
@@ -40,7 +43,7 @@ export default function ClientsScreen({ navigation }) {
   return (
     <Screen backgroundColor="#F8F9FA">
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Our Clients</Text>
+        <Text style={styles.headerTitle}>{t('ourClients')}</Text>
       </View>
       {loading ? (
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -51,8 +54,8 @@ export default function ClientsScreen({ navigation }) {
         
         {/* Intro */}
         <View style={styles.introWrap}>
-          <Text style={styles.introTitle}>Trusted Nationwide</Text>
-          <Text style={styles.introSubtitle}>Delivering excellence and premium printing machinery across India.</Text>
+          <Text style={styles.introTitle}>{t('trustedNationwide')}</Text>
+          <Text style={styles.introSubtitle}>{t('trustedNationwideSub')}</Text>
         </View>
 
         {/* Stats Strip */}
@@ -80,7 +83,7 @@ export default function ClientsScreen({ navigation }) {
                   setModalVisible(true);
                 }}
               >
-                <Image source={{ uri: c.image }} style={styles.galleryImage} resizeMode="cover" />
+                <CachedImage source={{ uri: c.image }} style={styles.galleryImage} resizeMode="cover" />
                 <View style={styles.galleryOverlay}>
                   <Text style={styles.galleryText} numberOfLines={2}>{c.title}</Text>
                 </View>
@@ -112,7 +115,7 @@ export default function ClientsScreen({ navigation }) {
             keyExtractor={c => c.id}
             renderItem={({ item }) => (
               <View style={{ width, height, justifyContent: 'center', alignItems: 'center', paddingBottom: 50 }}>
-                <Image source={{ uri: item.image }} style={{ width: '100%', height: height * 0.6 }} resizeMode="contain" />
+                <CachedImage source={{ uri: item.image }} style={{ width: '100%', height: height * 0.6 }} resizeMode="contain" />
                 <Text style={{ color: '#FFF', fontSize: 18, fontWeight: '700', marginTop: 20, textAlign: 'center', paddingHorizontal: 20 }}>
                   {item.title}
                 </Text>

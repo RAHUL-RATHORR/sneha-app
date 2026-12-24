@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
+import CachedImage from './CachedImage';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 
 export default function BrandCard({ brandName, onPress }) {
@@ -20,7 +21,7 @@ export default function BrandCard({ brandName, onPress }) {
 
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.8}>
-      <Image source={{ uri: imageUrl }} style={styles.image} resizeMode="cover" />
+      <CachedImage source={{ uri: imageUrl }} style={styles.image} resizeMode="cover" />
       <Text style={styles.title} numberOfLines={1}>{brandName}</Text>
     </TouchableOpacity>
   );

@@ -6,9 +6,11 @@ import Screen from '../components/Screen';
 import CustomButton from '../components/CustomButton';
 import { COLORS, SHADOWS } from '../constants/theme';
 import Toast from '../components/Toast';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function ChangePasswordScreen() {
   const navigation = useNavigation();
+  const { t } = useLanguage();
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -60,7 +62,7 @@ export default function ChangePasswordScreen() {
       )}
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.formContainer}>
-          <Text style={styles.title}>Update Password</Text>
+          <Text style={styles.title}>{t('changePassword')}</Text>
           <Text style={styles.subtitle}>Please enter your old password and a new strong password.</Text>
           
           <View style={styles.inputGroup}>

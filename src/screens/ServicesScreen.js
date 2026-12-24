@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import CachedImage from '../components/CachedImage';
 import { 
   View, 
   Text, 
   StyleSheet, 
   FlatList, 
-  Image, 
   ActivityIndicator, 
   RefreshControl, 
   TouchableOpacity, 
@@ -13,12 +13,14 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { getServicesData } from '../api/services';
+import { useLanguage } from '../context/LanguageContext';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import Screen from '../components/Screen';
 
 const { width, height } = Dimensions.get('window');
 
 export default function ServicesScreen() {
+  const { t } = useLanguage();
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -60,7 +62,7 @@ export default function ServicesScreen() {
       onPress={() => setSelectedIndex(index)}
     >
       <View style={styles.imageContainer}>
-        <Image source={{ uri: item.image }} style={styles.image} resizeMode="cover" />
+        <CachedImage source={{ uri: item.image }} style={styles.image} resizeMode="cover" />
         <View style={styles.zoomBadge}>
           <Ionicons name="expand-outline" size={16} color={COLORS.white} />
         </View>
@@ -84,7 +86,7 @@ export default function ServicesScreen() {
   return (
     <Screen backgroundColor={COLORS.background}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Our Services</Text>
+        <Text style={styles.headerTitle}>{t('ourServices')}</Text>
       </View>
       <FlatList
         data={services}
@@ -96,7 +98,7 @@ export default function ServicesScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[COLORS.primary]} />
         }
         ListEmptyComponent={
-          <Text style={styles.emptyText}>No technical services found.</Text>
+          <Text style={styles.emptyText}>{t('noServices')}</Text>
         }
       />
 
@@ -131,7 +133,7 @@ export default function ServicesScreen() {
               keyExtractor={item => item.id}
               renderItem={({ item, index: itemIdx }) => (
                 <View style={styles.modalContent}>
-                  <Image 
+                  <CachedImage 
                     source={{ uri: item.image }} 
                     style={styles.modalImage} 
                     resizeMode="contain" 

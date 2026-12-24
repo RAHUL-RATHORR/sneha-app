@@ -117,3 +117,47 @@ export const getEventsData = async () => {
     return clientEventsData.data;
   }
 };
+
+export const submitFeedback = async ({ feedback_desc, user_token, feedback_image }) => {
+  if (!feedback_image) {
+    const response = await apiClient.post('/feedback-process', {
+      feedback_desc,
+      user_token: user_token || '',
+    });
+    return response.data;
+  }
+
+  const formData = new FormData();
+  formData.append('feedback_desc', String(feedback_desc || ''));
+  if (user_token) {
+    formData.append('user_token', String(user_token));
+  }
+  const filename = String(feedback_image).split('/').pop() || 'feedback.jpg';
+  const ext = filename.split('.').pop()?.toLowerCase();
+  const type = ext === 'png' ? 'image/png' : 'image/jpeg';
+  formData.append('feedback_image', {
+    uri: String(feedback_image),
+    name: filename,
+    type,
+  });
+  const baseUrl = apiClient.defaults.baseURL || 'https://snehagraphicssolutions.com/api';
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${baseUrl}/feedback-process`);
+    xhr.setRequestHeader('Accept', 'application/json');
+    xhr.onload = () => {
+      try {
+        const json = JSON.parse(xhr.responseText || '{}');
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve(json);
+        } else {
+          reject(new Error(json?.message || `Failed (${xhr.status})`));
+        }
+      } catch {
+        reject(new Error('Invalid server response'));
+      }
+    };
+    xhr.onerror = () => reject(new Error('Network error while uploading feedback'));
+    xhr.send(formData);
+  });
+};

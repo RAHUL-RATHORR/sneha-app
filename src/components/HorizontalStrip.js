@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image, FlatList, TouchableOpacity } from 'react-native';
+import CachedImage from './CachedImage';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { COLORS, SIZES } from '../constants/theme';
 
 export default function HorizontalStrip({ title, data }) {
@@ -17,7 +18,7 @@ export default function HorizontalStrip({ title, data }) {
         contentContainerStyle={styles.listContainer}
         renderItem={({ item }) => (
           <TouchableOpacity style={styles.card} activeOpacity={0.8}>
-            <Image source={{ uri: item.image }} style={styles.image} resizeMode="contain" />
+            <CachedImage source={{ uri: item.image }} style={styles.image} resizeMode="contain" />
             <Text style={styles.name}>{item.name}</Text>
           </TouchableOpacity>
         )}

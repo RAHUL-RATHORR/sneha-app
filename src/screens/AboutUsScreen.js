@@ -68,6 +68,15 @@ export default function AboutUsScreen() {
           /* Hide all original duplicate images to clean up the design */
           .about-image-gallery { display: none !important; }
           img { display: none !important; }
+          .about-banner-img {
+            display: block !important;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin: 12px 0 24px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+          }
           
           ul { padding-left: 20px; margin-bottom: 24px; }
           li { margin-bottom: 10px; position: relative; }
@@ -145,6 +154,17 @@ export default function AboutUsScreen() {
            const firstTab = document.querySelector('.nav-tabs button');
            if(firstTab && !document.querySelector('.nav-tabs button.active')) {
              firstTab.click();
+           }
+
+           // Insert event image in the middle of the content
+           const contentEl = document.querySelector('.content');
+           if (contentEl && contentEl.children.length > 1) {
+             const midImg = document.createElement('img');
+             midImg.className = 'about-banner-img';
+             midImg.src = 'https://snehagraphicssolutions.com/public/img/uploads/events/1774960968.jpeg';
+             midImg.alt = 'Sneha Graphics Event';
+             const midIndex = Math.floor(contentEl.children.length / 2);
+             contentEl.insertBefore(midImg, contentEl.children[midIndex]);
            }
         </script>
       </body>

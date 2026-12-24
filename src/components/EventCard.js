@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
+import CachedImage from './CachedImage';
+import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -8,7 +9,7 @@ const { width } = Dimensions.get('window');
 export default function EventCard({ event, onPress }) {
   return (
     <TouchableOpacity style={styles.card} activeOpacity={0.8} onPress={onPress}>
-      <Image source={{ uri: event.image }} style={styles.image} />
+      <CachedImage source={{ uri: event.image }} style={styles.image} />
       <View style={styles.content}>
         <Text style={styles.title} numberOfLines={1}>{event.event_name}</Text>
         <View style={styles.dateRow}>

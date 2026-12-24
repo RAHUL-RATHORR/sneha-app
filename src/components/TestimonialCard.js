@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image } from 'react-native';
+import CachedImage from './CachedImage';
+import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SIZES, SHADOWS } from '../constants/theme';
 
@@ -8,7 +9,7 @@ export default function TestimonialCard({ item }) {
     <View style={styles.card}>
       <Ionicons name="chatbubble-ellipses" size={30} color="#FFF7ED" style={styles.quoteIcon} />
       <View style={styles.avatarRow}>
-        <Image source={{ uri: item.image }} style={styles.avatar} />
+        <CachedImage source={{ uri: item.image }} style={styles.avatar} />
       </View>
       <Text style={styles.text} numberOfLines={6}>"{item.text}"</Text>
       <View style={styles.footer}>
